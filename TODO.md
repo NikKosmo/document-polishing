@@ -32,6 +32,28 @@
 
 ## Backlog
 
+### Code Quality (`docs/code_quality_proposal.md`, 2026-11-30)
+The proposal's "TODO-ready items" list splits each point below into cards, with the exact files and commands. An edit to watched config (`[tool.*]`, `quality-gate.yaml`, `requirements_test.txt`, `suppressions.txt`, `file_lengths.txt`) needs a PRD that names it, or it is made by hand.
+- [P1] [ ] Bootstrap the quality gate by hand: exact pins in requirements_test.txt, pytest pythonpath, delete 9 dead noqa, suppressions and file-length checks under tools/, quality-gate.yaml with diff-cover on scripts/src (proposal items 1–5, blocks A, B, F, I) `2026-11-30` #quality #delivery-boy
+- [P1] [ ] Dead-code sweep: dead DocumentPolisher methods, 20 unreferenced scripts/src symbols, list_sessions/build_section_prompt, strategy_name and Interpretation.raw_response, settings.output_dir (block D) `2026-11-30` #refactor #dead-code
+- [P1] [ ] Check whether `codex exec resume <id>` and `gemini --resume <id>` work, then pass session_id through or record why not (block C, S5) `2026-11-30` #bug #sessions
+- [P1] [ ] Log the judge model after the --judge override so polish.log names the judge actually used (T2) `2026-11-30` #bug
+- [P1] [ ] Add encoding="utf-8" to the 33 text-mode open() calls and enable PLW1514 via explicit preview rules (block J) `2026-11-30` #bug #quality
+- [P2] [ ] Fix the 28 pyright warnings, then measure and move to standard mode over scripts+tests (block G) `2026-11-30` #quality #types
+- [P2] [ ] Convert tests/test_session_management.py to pytest asserts and add the test-asserts check (block I) `2026-11-30` #tests #quality
+- [P2] [ ] Enable ruff C901/PLR0911-0915/ARG for scripts with remaining hits allowlisted, after the resume check (block C) `2026-11-30` #quality
+- [P2] [ ] Add a judge-failure test, then split DocumentPolisher.polish into one method per step as a pure move (T2) `2026-11-30` #refactor
+- [P2] [ ] Smoke-test each entry script's main() with stub models, then widen diff-cover to all of scripts (block I) `2026-11-30` #tests #quality
+- [P2] [ ] Move the CLI subprocess call into cli_runner.run_cli as a pure move, then ban subprocess elsewhere via TID251 (T4a) `2026-11-30` #refactor #duplication
+- [P2] [ ] Behaviour change: stop model_interface.py:297 swallowing every model-construction failure, with a test (T4c) `2026-11-30` #bug
+- [P2] [ ] Golden-file test for ReportingStep.generate_report with the date frozen, then split it into per-block helpers as a pure move (T3) `2026-11-30` #refactor #reporting
+- [P2] [ ] Split load_question_set_from_dict into field, question and point-id helpers before the questioning rework (T5) `2026-11-30` #refactor #questioning
+- [P2] [ ] Add Ambiguity.from_dict and use it in detection_step and reporting_step (T6) `2026-11-30` #refactor #duplication
+- [P3] [ ] Merge the three severity emoji maps into one constant, reviewing the golden-file diff (T3) `2026-11-30` #refactor #reporting
+- [P3] [ ] Move shared entry-script loading into scripts/cli_common.py, then gate jscpd on scripts with --format python (T7, block E) `2026-11-30` #refactor #duplication #quality
+- [P3] [ ] Measure per-module pyright strict counts and add the modules at 0 to a strict list (block G) `2026-11-30` #types
+- [P3] [ ] After the refactor cards, shrink suppressions.txt and file_lengths.txt, naming each removed entry in the PRD `2026-11-30` #quality
+
 ### Bulky-Clean Architecture - Week 2-3 (Future)
 - [P2] [ ] Week 2: Question template implementation - Implement question templates for all assertion types (requirement, constraint, sequence, behavior, error), create template engine to generate questions from @assertion markers, test templates with real assertions from git_workflow.md, measure question quality (leakage, answerability, coverage) `#bulky-clean #week2 #templates
 - [P2] [ ] Week 3: Integration & validation - Wire up template engine to questioning_step.py, create validate_bulky.py script to check bulky doc format, test full pipeline (bulky → questions → LLM testing → detection), compare results with manual polish.py run, create guidelines for when to use bulky-clean vs direct polish `#bulky-clean #week3 #integration
@@ -116,7 +138,9 @@
 
 ## Blocked
 
-(No blockers)
+- [P1] [✗] Keep or delete QuestioningResult.to_ambiguities and Ambiguity.suggested_fix. If they stay, they go in a watched vulture whitelist, and vulture at 60 joins the gate once this is decided. Waiting on Nik's decision (`docs/code_quality_proposal.md` block D) `2026-11-30` #dead-code #quality #blocked
+- [P2] [✗] Send the JSON-only _GUARD with session-mode prompts. Waiting on Nik's decision (proposal T4b) `2026-11-30` #bug #sessions #blocked
+- [P2] [✗] `iterations`: (a) implement or (b) remove. If (b), also update AGENTS.md:111-114. Waiting on Nik's decision; the proposal recommends (b). This is the same item as the Backlog "Profile `iterations` field is dead config" entry `2026-11-30` #config #blocked
 
 ## Someday/Maybe
 
